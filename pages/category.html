@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Browse fresh local produce by category - Meat, Vegetables, Fish, Bakery, Delicatessen from CleckCart independent traders">
+    <meta name="keywords" content="food categories, meat, vegetables, fish, bakery, delicatessen, local food, CleckCart">
+    <title>Browse by Category - CleckCart Local Traders</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9f0;
+            color: #1e293b;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #6b3e1a;
+        }
+        
+        .logo span {
+            color: #d4a373;
+            font-weight: 400;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            color: #8b5a2b;
+        }
+        
+        .cart-link {
+            position: relative;
+        }
+        
+        .cart-count {
+            background: #8b5a2b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+        
+        /* Hero Section */
+        .category-hero {
+            background: linear-gradient(135deg, #2c5f2d 0%, #8b5a2b 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="5" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="8" fill="white" opacity="0.1"/><circle cx="50" cy="80" r="10" fill="white" opacity="0.1"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .category-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        
+        .category-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        /* Category Section */
+        .category-section {
+            padding: 60px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .category-card.active {
+            background: linear-gradient(135deg, #8b5a2b, #6b3e1a);
+            color: white;
+        }
+        
+        .category-card.active .category-icon,
+        .category-card.active .category-title,
+        .category-card.active .category-count {
+            color: white;
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #8b5a2b;
+        }
+        
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        
+        .category-count {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Products Section */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .products-header h2 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .products-header h2 i {
+            color: #8b5a2b;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .sort-options label {
+            color: #64748b;
+        }
+        
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: #f5f0e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .out-of-stock-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .low-stock-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: #f59e0b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1e293b;
+        }
+        
+        .product-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .product-name a:hover {
+            color: #8b5a2b;
+        }
+        
+        .trader-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: #8b5a2b;
+        }
+        
+        .trader-info i {
+            font-size: 0.7rem;
+        }
+        
+        .product-description {
+            color: #64748b;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8b5a2b;
+        }
+        
+        .unit {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        
+        .allergy-info {
+            font-size: 0.7rem;
+            color: #f59e0b;
+            background: #fef3c7;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .qty-input {
+            width: 65px;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .btn-add-to-cart {
+            flex: 1;
+            padding: 8px;
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-add-to-cart:hover:not(:disabled) {
+            background: #6b3e1a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-add-to-cart:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+        
+        /* Loader */
+        .loader {
+            text-align: center;
+            padding: 60px;
+            color: #94a3b8;
+        }
+        
+        .loader::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #8b5a2b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* No Products */
+        .no-products {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 16px;
+        }
+        
+        .no-products i {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        .no-products p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .btn-shop-other {
+            padding: 10px 25px;
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 30px;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: #8b5a2b;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .breadcrumb span {
+            color: #94a3b8;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 12px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification-success {
+            border-left: 4px solid #10b981;
+        }
+        
+        .notification-error {
+            border-left: 4px solid #ef4444;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .category-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .category-hero p {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .category-card {
+                padding: 20px;
+            }
+            
+            .category-icon {
+                font-size: 2rem;
+            }
+            
+            .category-title {
+                font-size: 1rem;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .qty-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <h1>CleckCart<span>Traders</span></h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="category.html" class="active"><i class="fas fa-tags"></i> Categories</a>
+                <a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-count">0</span></a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="customer/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="customer/register.html"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="category-hero">
+            <div class="container">
+                <h1><i class="fas fa-tags"></i> Browse by Category</h1>
+                <p>Discover fresh, quality products from our independent traders, organized by category</p>
+            </div>
+        </section>
+
+        <!-- Category Section -->
+        <section class="category-section">
+            <div class="container">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> / 
+                    <span>Categories</span>
+                </div>
+
+                <!-- Category Grid -->
+                <div class="category-grid" id="categoryGrid">
+                    <div class="loader">Loading categories...</div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="productsSection" style="margin-top: 40px;">
+                    <div class="products-header">
+                        <h2 id="categoryTitle">
+                            <i class="fas fa-box-open"></i>
+                            <span>All Products</span>
+                        </h2>
+                        <div class="sort-options">
+                            <label><i class="fas fa-sort"></i> Sort by:</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="default">Default</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                                <option value="name_asc">Name: A to Z</option>
+                                <option value="name_desc">Name: Z to A</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="productsGrid" class="products-grid">
+                        <div class="loader">Loading products...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CleckCart Local Traders. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Supporting local independent businesses since 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // CATEGORY PAGE JAVASCRIPT
+        // ============================================
+        
+        // Global variables
+        let allProducts = [];
+        let allCategories = [];
+        let currentCategory = null;
+        let currentSort = 'default';
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Category icons mapping
+        const categoryIcons = {
+            'Meat': '🥩',
+            'Poultry': '🐔',
+            'Fish': '🐟',
+            'Seafood': '🦐',
+            'Vegetables': '🥬',
+            'Fruits': '🍎',
+            'Bakery': '🥖',
+            'Bread': '🍞',
+            'Pastry': '🥐',
+            'Dairy': '🧀',
+            'Cheese': '🧀',
+            'Delicatessen': '🧀',
+            'Deli': '🥓',
+            'Other': '📦',
+            'Default': '🛒'
+        };
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadCategories();
+            loadAllProducts();
+            
+            // Sort select handler
+            document.getElementById('sortSelect').addEventListener('change', function(e) {
+                currentSort = e.target.value;
+                displayProducts();
+            });
+        });
+        
+        // Load categories from API
+        async function loadCategories() {
+            try {
+                const response = await fetch('../api/get_categories.php');
+                allCategories = await response.json();
+                displayCategories();
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                // Fallback to default categories
+                allCategories = [
+                    { CATEGORY: 'Meat', COUNT: 12 },
+                    { CATEGORY: 'Poultry', COUNT: 8 },
+                    { CATEGORY: 'Fish', COUNT: 10 },
+                    { CATEGORY: 'Vegetables', COUNT: 15 },
+                    { CATEGORY: 'Bakery', COUNT: 9 },
+                    { CATEGORY: 'Dairy', COUNT: 7 },
+                    { CATEGORY: 'Delicatessen', COUNT: 6 }
+                ];
+                displayCategories();
+            }
+        }
+        
+        function displayCategories() {
+            const grid = document.getElementById('categoryGrid');
+            
+            if (!allCategories || allCategories.length === 0) {
+                grid.innerHTML = '<div class="no-products">No categories available</div>';
+                return;
+            }
+            
+            grid.innerHTML = `
+                <div class="category-card active" data-category="all">
+                    <div class="category-icon">📦</div>
+                    <div class="category-title">All Products</div>
+                    <div class="category-count">${allProducts.length} items</div>
+                </div>
+                ${allCategories.map(cat => `
+                    <div class="category-card" data-category="${cat.CATEGORY}">
+                        <div class="category-icon">${getCategoryIcon(cat.CATEGORY)}</div>
+                        <div class="category-title">${cat.CATEGORY}</div>
+                        <div class="category-count">${cat.COUNT || getProductCountForCategory(cat.CATEGORY)} items</div>
+                    </div>
+                `).join('')}
+            `;
+            
+            // Add click handlers
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    currentCategory = category === 'all' ? null : category;
+                    
+                    // Update title
+                    const titleSpan = document.querySelector('#categoryTitle span');
+                    if (currentCategory) {
+                        titleSpan.innerHTML = `${getCategoryIcon(currentCategory)} ${currentCategory}`;
+                    } else {
+                        titleSpan.innerHTML = 'All Products';
+                    }
+                    
+                    displayProducts();
+                });
+            });
+        }
+        
+        function getCategoryIcon(category) {
+            for (const [key, icon] of Object.entries(categoryIcons)) {
+                if (category.toLowerCase().includes(key.toLowerCase())) {
+                    return icon;
+                }
+            }
+            return categoryIcons['Default'];
+        }
+        
+        function getProductCountForCategory(category) {
+            return allProducts.filter(p => p.CATEGORY === category).length;
+        }
+        
+        // Load all products
+        async function loadAllProducts() {
+            try {
+                const response = await fetch('../api/get_products.php');
+                allProducts = await response.json();
+                displayProducts();
+                updateCategoryCounts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                // Fallback sample data
+                allProducts = getSampleProducts();
+                displayProducts();
+            }
+        }
+        
+        function getSampleProducts() {
+            return [
+                { PRODUCT_ID: 1, PRODUCT_NAME: "Ribeye Steak", TRADER_NAME: "Smith's Butchers", DESCRIPTION: "Premium grass-fed ribeye steak", PRICE: 12.99, QUANTITY_PER_ITEM: "per kg", MIN_ORDER: 1, MAX_ORDER: 10, ALLERGY_INFO: null, STOCK: 25, CATEGORY: "Meat" },
+                { PRODUCT_ID: 2, PRODUCT_NAME: "Chicken Breast", TRADER_NAME: "Smith's Butchers", DESCRIPTION: "Free-range chicken breast", PRICE: 6.99, QUANTITY_PER_ITEM: "per kg", MIN_ORDER: 1, MAX_ORDER: 20, ALLERGY_INFO: null, STOCK: 50, CATEGORY: "Poultry" },
+                { PRODUCT_ID: 3, PRODUCT_NAME: "Fresh Salmon", TRADER_NAME: "The Daily Catch", DESCRIPTION: "Wild Atlantic salmon fillet", PRICE: 14.99, QUANTITY_PER_ITEM: "per kg", MIN_ORDER: 1, MAX_ORDER: 5, ALLERGY_INFO: "Fish", STOCK: 15, CATEGORY: "Fish" },
+                { PRODUCT_ID: 4, PRODUCT_NAME: "Organic Carrots", TRADER_NAME: "Fresh Greens", DESCRIPTION: "Sweet organic carrots", PRICE: 1.99, QUANTITY_PER_ITEM: "per kg", MIN_ORDER: 1, MAX_ORDER: 10, ALLERGY_INFO: null, STOCK: 100, CATEGORY: "Vegetables" },
+                { PRODUCT_ID: 5, PRODUCT_NAME: "Sourdough Bread", TRADER_NAME: "Artisan Bakery", DESCRIPTION: "Traditional sourdough loaf", PRICE: 3.50, QUANTITY_PER_ITEM: "per loaf", MIN_ORDER: 1, MAX_ORDER: 5, ALLERGY_INFO: "Contains gluten", STOCK: 30, CATEGORY: "Bakery" },
+                { PRODUCT_ID: 6, PRODUCT_NAME: "Aged Cheddar", TRADER_NAME: "Delicatessen Delights", DESCRIPTION: "12-month aged cheddar", PRICE: 4.99, QUANTITY_PER_ITEM: "per 250g", MIN_ORDER: 1, MAX_ORDER: 10, ALLERGY_INFO: "Contains dairy", STOCK: 40, CATEGORY: "Dairy" }
+            ];
+        }
+        
+        function updateCategoryCounts() {
+            // Update category counts in the grid
+            const categoryCards = document.querySelectorAll('.category-card');
+            categoryCards.forEach(card => {
+                const category = card.dataset.category;
+                if (category === 'all') {
+                    const countSpan = card.querySelector('.category-count');
+                    if (countSpan) countSpan.textContent = `${allProducts.length} items`;
+                } else {
+                    const count = allProducts.filter(p => p.CATEGORY === category).length;
+                    const countSpan = card.querySelector('.category-count');
+                    if (countSpan) countSpan.textContent = `${count} items`;
+                }
+            });
+        }
+        
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            
+            let filteredProducts = currentCategory 
+                ? allProducts.filter(p => p.CATEGORY === currentCategory)
+                : allProducts;
+            
+            // Apply sorting
+            filteredProducts = sortProducts(filteredProducts, currentSort);
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-box-open"></i>
+                        <p>No products found in ${currentCategory || 'this category'}.</p>
+                        <button onclick="window.location.href='category.html'" class="btn-shop-other">Browse Other Categories</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="../assets/images/products/${product.PRODUCT_NAME.toLowerCase().replace(/ /g, '-')}.jpg" 
+                             alt="${escapeHtml(product.PRODUCT_NAME)}"
+                             onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(product.PRODUCT_NAME)}'">
+                        ${product.STOCK <= 0 ? '<div class="out-of-stock-badge">Out of Stock</div>' : ''}
+                        ${product.STOCK > 0 && product.STOCK < 10 ? '<div class="low-stock-badge">Low Stock</div>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">
+                            <a href="product-detail.html?id=${product.PRODUCT_ID}">${escapeHtml(product.PRODUCT_NAME)}</a>
+                        </h3>
+                        <div class="trader-info">
+                            <i class="fas fa-store"></i> ${escapeHtml(product.TRADER_NAME)}
+                        </div>
+                        <p class="product-description">${escapeHtml(product.DESCRIPTION || 'Fresh local produce from our independent traders.')}</p>
+                        <div class="product-price-section">
+                            <span class="price">£${parseFloat(product.PRICE).toFixed(2)}</span>
+                            ${product.QUANTITY_PER_ITEM ? `<span class="unit">${escapeHtml(product.QUANTITY_PER_ITEM)}</span>` : ''}
+                        </div>
+                        ${product.ALLERGY_INFO ? `<div class="allergy-info">⚠️ ${escapeHtml(product.ALLERGY_INFO)}</div>` : ''}
+                        <div class="product-actions">
+                            <input type="number" id="qty-${product.PRODUCT_ID}" 
+                                   min="${product.MIN_ORDER || 1}" 
+                                   max="${product.MAX_ORDER || 99}" 
+                                   value="${product.MIN_ORDER || 1}" 
+                                   class="qty-input"
+                                   ${product.STOCK <= 0 ? 'disabled' : ''}>
+                            <button onclick="addToCart(${product.PRODUCT_ID}, '${escapeHtml(product.PRODUCT_NAME).replace(/'/g, "\\'")}', ${product.PRICE}, ${product.TRADER_ID}, '${escapeHtml(product.TRADER_NAME).replace(/'/g, "\\'")}')" 
+                                    class="btn-add-to-cart"
+                                    ${product.STOCK <= 0 ? 'disabled' : ''}>
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function sortProducts(products, sortType) {
+            const sorted = [...products];
+            
+            switch(sortType) {
+                case 'price_low':
+                    return sorted.sort((a, b) => parseFloat(a.PRICE) - parseFloat(b.PRICE));
+                case 'price_high':
+                    return sorted.sort((a, b) => parseFloat(b.PRICE) - parseFloat(a.PRICE));
+                case 'name_asc':
+                    return sorted.sort((a, b) => a.PRODUCT_NAME.localeCompare(b.PRODUCT_NAME));
+                case 'name_desc':
+                    return sorted.sort((a, b) => b.PRODUCT_NAME.localeCompare(a.PRODUCT_NAME));
+                default:
+                    return sorted;
+            }
+        }
+        
+        // Cart Functions
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) cartCountEl.textContent = totalItems;
+        }
+        
+        function addToCart(productId, productName, price, traderId, traderName) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const quantity = qtyInput ? parseInt(qtyInput.value) : 1;
+            
+            const existingItem = cart.find(item => item.productId === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    productId: productId,
+                    productName: productName,
+                    price: parseFloat(price),
+                    traderId: traderId,
+                    traderName: traderName,
+                    quantity: quantity
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${productName} added to cart!`, 'success');
+            
+            // Animate button
+            const btn = event?.target;
+            if (btn && btn.classList) {
+                btn.classList.add('added');
+                setTimeout(() => btn.classList.remove('added'), 500);
+            }
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${escapeHtml(message)}</span>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Make functions globally available
+        window.addToCart = addToCart;
+        window.updateCartCount = updateCartCount;
+    </script>
+</body>
+</html>

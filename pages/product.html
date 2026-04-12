@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Product Details - CleckCart</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #6b3e1a;
+            margin: 0;
+        }
+        
+        .logo span {
+            color: #d4a373;
+            font-weight: 400;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            color: #8b5a2b;
+        }
+        
+        .cart-link {
+            position: relative;
+        }
+        
+        .cart-count {
+            background: #8b5a2b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        .product-detail-page { padding: 40px 0; }
+        .product-card-detail { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .product-image-detail img { width: 100%; height: auto; object-fit: cover; display: block; }
+        .product-detail-info { padding: 26px; }
+        .product-detail-info h2 { margin-top: 0; font-size: 2rem; }
+        .product-detail-specs { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+        .product-detail-specs span { background: #f4f4f4; color: #333; border-radius: 6px; padding: 8px 12px; font-size: .95rem; }
+        .btn-view-shop { display: inline-block; margin-bottom: 16px; color: #7d5a3c; text-decoration: none; border: 1px solid #7d5a3c; padding: 8px 14px; border-radius: 5px; }
+        .page-error { max-width: 600px; margin: 80px auto; text-align: center; }
+        .page-error a { color: #7d5a3c; text-decoration: none; }
+        @media (max-width: 860px) {
+            .product-card-detail { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <h1>CleckCart<span>Traders</span></h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="category.html"><i class="fas fa-tags"></i> Categories</a>
+                <a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-count">0</span></a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="customer/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="customer/register.html"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-detail-page">
+        <div class="container" id="content"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2024 CleckCart. All rights reserved.</p></div>
+    </footer>
+
+    <script>
+        const fallbackProducts = [
+            { PRODUCT_ID: 1, PRODUCT_NAME: 'Organic Tomatoes', DESCRIPTION: 'Fresh, vine-ripened organic tomatoes grown locally.', PRICE: 2.5, QUANTITY_PER_ITEM: 'per kg', TRADER_ID: 1, TRADER_NAME: 'Green Valley Farm', CATEGORY: 'Vegetables', MIN_ORDER: 1, MAX_ORDER: 10, ALLERGY_INFO: null },
+            { PRODUCT_ID: 2, PRODUCT_NAME: 'Fresh Apples', DESCRIPTION: 'Crisp, juicy apples picked at peak ripeness.', PRICE: 1.8, QUANTITY_PER_ITEM: 'per kg', TRADER_ID: 2, TRADER_NAME: 'Orchard Hills', CATEGORY: 'Fruits', MIN_ORDER: 1, MAX_ORDER: 15, ALLERGY_INFO: null },
+            { PRODUCT_ID: 3, PRODUCT_NAME: 'Mixed Leafy Greens', DESCRIPTION: 'Nutrient-rich spinach, kale, and lettuce mix.', PRICE: 3.2, QUANTITY_PER_ITEM: 'per bunch', TRADER_ID: 3, TRADER_NAME: 'Heritage Gardens', CATEGORY: 'Vegetables', MIN_ORDER: 1, MAX_ORDER: 8, ALLERGY_INFO: null },
+            { PRODUCT_ID: 4, PRODUCT_NAME: 'Artisan Cheese', DESCRIPTION: 'Locally crafted cheddar cheese, aged to perfection.', PRICE: 8.5, QUANTITY_PER_ITEM: 'per 250g', TRADER_ID: 4, TRADER_NAME: 'Dairy Lane', CATEGORY: 'Dairy', MIN_ORDER: 1, MAX_ORDER: 5, ALLERGY_INFO: 'Contains dairy' },
+            { PRODUCT_ID: 5, PRODUCT_NAME: 'Mixed Berries', DESCRIPTION: 'Strawberries, blueberries, and raspberries.', PRICE: 4.0, QUANTITY_PER_ITEM: 'per punnet', TRADER_ID: 5, TRADER_NAME: 'Berry Patch', CATEGORY: 'Fruits', MIN_ORDER: 1, MAX_ORDER: 6, ALLERGY_INFO: null },
+            { PRODUCT_ID: 6, PRODUCT_NAME: 'Root Vegetables', DESCRIPTION: 'Carrots, potatoes, and beets - perfect for hearty meals.', PRICE: 2.8, QUANTITY_PER_ITEM: 'per kg', TRADER_ID: 6, TRADER_NAME: 'Earth & Harvest', CATEGORY: 'Vegetables', MIN_ORDER: 1, MAX_ORDER: 12, ALLERGY_INFO: null },
+            { PRODUCT_ID: 7, PRODUCT_NAME: 'Fresh Basil', DESCRIPTION: 'Aromatic fresh basil leaves for cooking.', PRICE: 1.5, QUANTITY_PER_ITEM: 'per bunch', TRADER_ID: 3, TRADER_NAME: 'Heritage Gardens', CATEGORY: 'Herbs', MIN_ORDER: 1, MAX_ORDER: 5, ALLERGY_INFO: null },
+            { PRODUCT_ID: 8, PRODUCT_NAME: 'Organic Potatoes', DESCRIPTION: 'Fresh organic potatoes, perfect for roasting.', PRICE: 1.2, QUANTITY_PER_ITEM: 'per kg', TRADER_ID: 6, TRADER_NAME: 'Earth & Harvest', CATEGORY: 'Vegetables', MIN_ORDER: 1, MAX_ORDER: 20, ALLERGY_INFO: null }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountEl = document.getElementById('cartCount'); if (cartCountEl) cartCountEl.textContent = totalItems;
+        }
+        function addToCart(productId, productName, price, traderId) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const quantity = qtyInput ? parseInt(qtyInput.value) : 1;
+            if (quantity <= 0) return;
+
+            const existingItem = cart.find(item => item.productId === productId);
+            if (existingItem) existingItem.quantity += quantity;
+            else cart.push({ productId, productName, price: parseFloat(price), traderId, quantity });
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${productName} added to cart!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2600);
+        }
+
+        function getQueryParam(key) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(key);
+        }
+
+        async function loadProduct() {
+            const content = document.getElementById('content');
+            const productId = parseInt(getQueryParam('id'));
+
+            if (!productId || Number.isNaN(productId)) {
+                content.innerHTML = `
+                    <div class='page-error'>
+                      <h1>Product not found</h1>
+                      <p>Please select a valid product from the <a href='shop.html'>Shop</a>.</p>
+                    </div>`;
+                return;
+            }
+
+            let product = null;
+
+            try {
+                const response = await fetch(`../api/get_products.php?product_id=${productId}`);
+                if (!response.ok) throw new Error(response.statusText);
+                const results = await response.json();
+                if (Array.isArray(results) && results.length > 0) product = results[0];
+            } catch (error) {
+                console.warn('Could not load product from API:', error);
+            }
+
+            if (!product) {
+                product = fallbackProducts.find(p => p.PRODUCT_ID === productId);
+            }
+
+            if (!product) {
+                content.innerHTML = `
+                    <div class='page-error'>
+                      <h1>Product not found</h1>
+                      <p>Your product does not exist or the link is invalid. <a href='shop.html'>Back to Shop</a></p>
+                    </div>`;
+                return;
+            }
+
+            content.innerHTML = `
+                <a href='shop.html' class='btn-view-shop'>← Back to Shop</a>
+                <div class='product-card-detail'>
+                    <div class='product-image-detail'>
+                        <img src='../assets/images/placeholder.jpg' alt='${escapeHtml(product.PRODUCT_NAME)}' onerror="this.src='https://via.placeholder.com/600x450?text=Product'">
+                    </div>
+                    <div class='product-detail-info'>
+                        <h2>${escapeHtml(product.PRODUCT_NAME)}</h2>
+                        <div class='product-detail-specs'>
+                          <span>Trader: ${escapeHtml(product.TRADER_NAME)}</span>
+                          <span>Category: ${escapeHtml(product.CATEGORY)}</span>
+                          <span>${escapeHtml(product.QUANTITY_PER_ITEM)}</span>
+                          <span>Price: £${parseFloat(product.PRICE).toFixed(2)}</span>
+                        </div>
+                        <p>${escapeHtml(product.DESCRIPTION || 'No description available.')}</p>
+                        ${product.ALLERGY_INFO ? `<p class='allergy-info'><strong>Allergy info:</strong> ${escapeHtml(product.ALLERGY_INFO)}</p>` : ''}
+                        <p>Minimum order: ${product.MIN_ORDER || 1}</p>
+                        <p>Maximum order: ${product.MAX_ORDER || 99}</p>
+
+                        <div class='product-actions' style='margin-top: 18px;'>
+                            <input id='qty-${product.PRODUCT_ID}' type='number' min='${product.MIN_ORDER || 1}' max='${product.MAX_ORDER || 99}' value='${product.MIN_ORDER || 1}' class='qty-input'>
+                            <button onclick="addToCart(${product.PRODUCT_ID}, '${escapeHtml(product.PRODUCT_NAME).replace(/'/g, "\\'")}', ${product.PRICE}, ${product.TRADER_ID})" class='btn-add-to-cart'>🛒 Add to Cart</button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            loadProduct();
+        });
+
+        window.addToCart = addToCart;
+        window.updateCartCount = updateCartCount;
+    </script>
+</body>
+</html>

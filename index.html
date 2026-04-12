@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleck Card  Local Traders - Fresh Local Produce</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #6b3e1a;
+            margin: 0;
+        }
+        
+        .logo span {
+            color: #d4a373;
+            font-weight: 400;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            color: #8b5a2b;
+        }
+        
+        .cart-link {
+            position: relative;
+        }
+        
+        .cart-count {
+            background: #8b5a2b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+        
+        .product-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; justify-content: center; align-items: center; z-index: 999; }
+        .product-modal { width: min(96%, 520px); background: #fff; border-radius: 12px; padding: 18px 20px; box-shadow: 0 12px 28px rgba(0,0,0,.24); position: relative; }
+        .product-modal h3 { margin: 0 0 10px; }
+        .product-modal .product-modal-field { margin: 6px 0; color: #444; }
+        .product-modal .product-modal-description { background: #fafafa; padding: 10px; border-radius: 6px; margin: 10px 0; color: #333; }
+        .product-modal .close-modal { position: absolute; top: 10px; right: 10px; border: none; background: transparent; font-size: 24px; cursor: pointer; }
+        .product-modal button.btn-cart-modal { margin-top: 12px; background: #7d5a3c; color: #fff; border: none; border-radius: 5px; padding: 8px 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>CleckCart<span>Traders</span></h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="pages/shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="pages/category.html"><i class="fas fa-tags"></i> Categories</a>
+                <a href="pages/cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-count">0</span></a>
+                <a href="pages/contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="pages/customer/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="pages/customer/register.html"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Welcome to CleckCart</h2>
+                <p>Discover fresh, locally-sourced produce from our trusted traders. Support your community while enjoying the finest quality products.</p>
+                <a href="#shop" class="browse-btn" style="display: inline-block; margin-top: 20px; background: white; color: var(--primary-dark); padding: 12px 30px; border-radius: 30px; text-decoration: none;">Start Shopping</a>
+            </div>
+        </section>
+
+        <section id="shop" class="shop-section">
+            <div class="container">
+                <div class="shop-header">
+                    <h2>Featured Products</h2>
+                    <p>Handpicked fresh produce from local traders</p>
+                </div>
+
+                <div class="browse-options">
+                    <button class="browse-btn active" data-filter="all">All Products</button>
+                    <button class="browse-btn" data-filter="vegetables">Vegetables</button>
+                    <button class="browse-btn" data-filter="fruits">Fruits</button>
+                    <button class="browse-btn" data-filter="dairy">Dairy</button>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card" data-category="vegetables" data-name="Organic Tomatoes" data-trader="Green Valley Farm" data-desc="Fresh, vine-ripened organic tomatoes grown locally." data-price="£2.50" data-unit="per kg">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/8B5A2B/FFFFFF?text=Organic+Tomatoes" alt="Organic Tomatoes">
+                        </div>
+                        <div class="product-info">
+                            <h3>Organic Tomatoes</h3>
+                            <div class="trader-name">Green Valley Farm</div>
+                            <div class="product-description">Fresh, vine-ripened organic tomatoes grown locally.</div>
+                            <div class="product-details">
+                                <div class="price">£2.50</div>
+                                <div class="unit">per kg</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="fruits">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/D4A373/FFFFFF?text=Fresh+Apples" alt="Fresh Apples">
+                        </div>
+                        <div class="product-info">
+                            <h3>Fresh Apples</h3>
+                            <div class="trader-name">Orchard Hills</div>
+                            <div class="product-description">Crisp, juicy apples picked at peak ripeness.</div>
+                            <div class="product-details">
+                                <div class="price">£1.80</div>
+                                <div class="unit">per kg</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="vegetables">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/2C5F2D/FFFFFF?text=Leafy+Greens" alt="Leafy Greens">
+                        </div>
+                        <div class="product-info">
+                            <h3>Mixed Leafy Greens</h3>
+                            <div class="trader-name">Heritage Gardens</div>
+                            <div class="product-description">Nutrient-rich spinach, kale, and lettuce mix.</div>
+                            <div class="product-details">
+                                <div class="price">£3.20</div>
+                                <div class="unit">per bunch</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="dairy">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/E9B35F/FFFFFF?text=Artisan+Cheese" alt="Artisan Cheese">
+                        </div>
+                        <div class="product-info">
+                            <h3>Artisan Cheese</h3>
+                            <div class="trader-name">Dairy Lane</div>
+                            <div class="product-description">Locally crafted cheddar cheese, aged to perfection.</div>
+                            <div class="product-details">
+                                <div class="price">£8.50</div>
+                                <div class="unit">per 250g</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="fruits">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/C75C5C/FFFFFF?text=Berries" alt="Mixed Berries">
+                        </div>
+                        <div class="product-info">
+                            <h3>Mixed Berries</h3>
+                            <div class="trader-name">Berry Patch</div>
+                            <div class="product-description">Strawberries, blueberries, and raspberries.</div>
+                            <div class="product-details">
+                                <div class="price">£4.00</div>
+                                <div class="unit">per punnet</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="vegetables">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/280x200/6B3E1A/FFFFFF?text=Root+Vegetables" alt="Root Vegetables">
+                        </div>
+                        <div class="product-info">
+                            <h3>Root Vegetables</h3>
+                            <div class="trader-name">Earth & Harvest</div>
+                            <div class="product-description">Carrots, potatoes, and beets - perfect for hearty meals.</div>
+                            <div class="product-details">
+                                <div class="price">£2.80</div>
+                                <div class="unit">per kg</div>
+                            </div>
+                            <div class="product-actions">
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="btn-add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="productModal" class="product-modal-overlay" onclick="if(event.target.id === 'productModal') hideProductPopup()">
+                    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+                        <button class="close-modal" onclick="hideProductPopup()" aria-label="Close">&times;</button>
+                        <h3 id="productModalTitle"></h3>
+                        <p class="product-modal-field" id="productModalTrader"></p>
+                        <p class="product-modal-field" id="productModalCategory"></p>
+                        <p class="product-modal-field" id="productModalPrice"></p>
+                        <div id="productModalDescription" class="product-modal-description"></div>
+                        <button class="btn-cart-modal" id="productModalAddToCart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CleckCart Local Traders. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/cart.js"></script>
+    <script>
+        // Interactive filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.browse-btn[data-filter]');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Filter products
+                    productCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeInUp 0.5s ease-out';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Add to cart functionality
+            document.querySelectorAll('.btn-add-to-cart').forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.product-card');
+                    const name = card.querySelector('h3').textContent;
+                    const priceText = card.querySelector('.price').textContent;
+                    const price = parseFloat(priceText.replace('£', ''));
+                    const qty = parseInt(card.querySelector('.qty-input').value);
+
+                    addToCart(`product-${index}`, name, price, qty);
+
+                    // Animation
+                    this.style.animation = 'pulse 0.3s ease-in-out';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 300);
+                });
+            });
+
+            productCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('.btn-add-to-cart') || e.target.closest('.qty-input')) {
+                        return;
+                    }
+
+                    showProductPopup(this);
+                });
+            });
+
+            function showProductPopup(card) {
+                const title = card.querySelector('h3')?.textContent || '';
+                const trader = card.querySelector('.trader-name')?.textContent || '';
+                const category = card.getAttribute('data-category') || '';
+                const price = card.querySelector('.price')?.textContent || '';
+                const description = card.querySelector('.product-description')?.textContent || '';
+
+                document.getElementById('productModalTitle').textContent = title;
+                document.getElementById('productModalTrader').textContent = `Trader: ${trader}`;
+                document.getElementById('productModalCategory').textContent = `Category: ${category}`;
+                document.getElementById('productModalPrice').textContent = `Price: ${price}`;
+                document.getElementById('productModalDescription').textContent = description;
+
+                document.getElementById('productModalAddToCart').onclick = function() {
+                    const qty = parseInt(card.querySelector('.qty-input').value) || 1;
+                    const priceVal = parseFloat(price.replace('£', '')) || 0;
+                    addToCart(`modal-${title}`, title, priceVal, qty);
+                    hideProductPopup();
+                };
+
+                document.getElementById('productModal').style.display = 'flex';
+            }
+
+            function hideProductPopup() {
+                document.getElementById('productModal').style.display = 'none';
+            }
+
+            // Smooth scroll for hero button
+            document.querySelector('.hero a').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('#shop').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

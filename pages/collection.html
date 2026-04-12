@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Collection Slot - CleckCart</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: #6b3e1a;
+            margin: 0;
+        }
+        
+        .logo span {
+            color: #d4a373;
+            font-weight: 400;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav a:hover,
+        .nav a.active {
+            color: #8b5a2b;
+        }
+        
+        .cart-link {
+            position: relative;
+        }
+        
+        .cart-count {
+            background: #8b5a2b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        .collection-section { padding: 40px 0; }
+        .collection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .slot-panel, .summary-panel { background: #fff; border-radius: 12px; box-shadow: 0 8px 22px rgba(0,0,0,.06); padding: 22px; }
+        .slot-group { margin-bottom: 16px; }
+        .slot-group h4 { margin: 0 0 10px; color: #8b5a2b; }
+        .slot-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+        .slot-btn { border: 1px solid #8b5a2b; background: #fff; color: #8b5a2b; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+        .slot-btn.selected { background: #8b5a2b; color: white; }
+        .slot-btn.disabled { border-color: #ccc; color: #aaa; cursor: not-allowed; }
+        .order-summary h3 { margin-top: 0; }
+        .payment-method { margin: 12px 0; }
+        .payment-method label { display: block; margin: 6px 0; }
+        #placeOrderBtn { background: #8b5a2b; color: white; border:none; border-radius:6px; padding: 12px 16px; font-size: 1rem; cursor:pointer; }
+        #placeOrderBtn:disabled { background: #bfa280; cursor:not-allowed; }
+        @media (max-width: 900px) { .collection-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <h1>CleckCart<span>Traders</span></h1>
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="shop.html"><i class="fas fa-store"></i> Shop</a>
+                <a href="category.html"><i class="fas fa-tags"></i> Categories</a>
+                <a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-count">0</span></a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="customer/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="customer/register.html"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="collection-section">
+            <div class="container">
+                <h2>Choose a Collection Slot</h2>
+                <p>Select a date and time to collect your order from the trader.</p>
+                <div class="collection-grid">
+                    <div class="slot-panel">
+                        <h3>Available Slots</h3>
+                        <div id="slotsContainer"><div class="loader">Loading available slots...</div></div>
+                    </div>
+                    <div class="summary-panel">
+                        <div class="order-summary" id="orderSummary"></div>
+                        <div class="payment-method">
+                            <h3>Payment Method</h3>
+                            <label><input type="radio" name="payment" value="card" checked> Card</label>
+                            <label><input type="radio" name="payment" value="cash"> Cash on Collection</label>
+                        </div>
+                        <button id="placeOrderBtn" onclick="placeOrder()" disabled>Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2024 CleckCart. All rights reserved.</p></div>
+    </footer>
+
+    <script src="../assets/js/shop.js"></script>
+</body>
+</html>
